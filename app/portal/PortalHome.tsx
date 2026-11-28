@@ -70,27 +70,49 @@ function AreaPicker({ ready = true, areas, list, value, onChange, notListedHelp,
 
 // "Another subject" picker: subjects our tutors teach, plus a free text box for anything else.
 function ExtraSubjectPicker() {
-  const [subjects, setSubjects] = useState<string[]>([])
+  const [subjects, setSubjects] = useState<{ name: string; tutors?: number }[]>([])
   const [picked, setPicked] = useState<string[]>([])
   const [other, setOther] = useState('')
   const [loadedS, setLoadedS] = useState(false)
   useEffect(() => {
-    createClient().rpc('tutor_subjects').then(({ data }: any) => { setSubjects(Array.isArray(data) ? data : []); setLoadedS(true) }, () => setLoadedS(true))
+    const sb = createClient()
+    sb.rpc('tutor_subject_counts').then(({ data, error }: any) => {
+      if (!error && Array.isArray(data)) { setSubjects(data.map((d: any) => ({ name: d.name, tutors: d.tutors }))); setLoadedS(true); return }
+      // older database without the counts function: fall back to the plain list
+      sb.rpc('tutor_subjects').then(({ data: d2 }: any) => { setSubjects((Array.isArray(d2) ? d2 : []).map((n: string) => ({ name: n }))); setLoadedS(true) }, () => setLoadedS(true))
+    }, () => setLoadedS(true))
   }, [])
-  const toggle = (x: string) => setPicked(p => p.includes(x) ? p.filter(y => y !== x) : [...p, x])
-  const value = [...picked, ...(other.trim() ? [other.trim()] : [])].join(', ').slice(0, 60)
+  const has = (x: string) => picked.some(y => y.toLowerCase() === x.toLowerCase())
+  const toggle = (x: string) => setPicked(p => has(x) ? p.filter(y => y.toLowerCase() !== x.toLowerCase()) : [...p, x])
+  function addOther() {
+    const v = other.trim().replace(/\s+/g, ' ')
+    if (v.length >= 2 && !has(v)) setPicked(p => [...p, v])
+    setOther('')
+  }
+  const value = picked.join(', ').slice(0, 60)
+  const custom = picked.filter(x => !subjects.some(s => s.name.toLowerCase() === x.toLowerCase()))
   return (
     <div className="field">
-      <label>Another subject you need help with? (optional)</label>
+      <label>Need help with another subject? (optional)</label>
+      <p className="meta" style={{ marginTop: 0 }}>Maths and Physical Sciences are what your plan covers. Our tutors also teach the subjects below. Tap the ones you want.</p>
       {!loadedS && <div className="skel" style={{ height: 38, marginBottom: 8 }} />}
+      {loadedS && subjects.length === 0 && <p className="meta">No other subjects are listed yet. Type the one you need below and tap Add.</p>}
       {subjects.length > 0 && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
-          {subjects.map(x => <button type="button" key={x} onClick={() => toggle(x)} className={`chip${picked.includes(x) ? ' on' : ''}`}>{x}</button>)}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
+          {subjects.map(x => (
+            <button type="button" key={x.name} onClick={() => toggle(x.name)} className={`chip${has(x.name) ? ' on' : ''}`}>
+              {has(x.name) ? '✓ ' : ''}{x.name}{x.tutors ? <span style={{ opacity: 0.7, fontWeight: 500 }}> · {x.tutors} tutor{x.tutors === 1 ? '' : 's'}</span> : null}
+            </button>
+          ))}
         </div>
       )}
-      <input value={other} onChange={e => setOther(e.target.value)} maxLength={40} placeholder={subjects.length ? 'Not listed? Type it here' : 'e.g. Accounting, Life Sciences'} />
+      <div style={{ display: 'flex', gap: 8 }}>
+        <input value={other} onChange={e => setOther(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addOther() } }} maxLength={40} placeholder="Not listed? Type it here" style={{ flex: 1 }} />
+        <button type="button" className="btn" onClick={addOther} disabled={other.trim().length < 2}>Add</button>
+      </div>
+      {custom.length > 0 && <p className="meta" style={{ marginTop: 6 }}>Added by you: {custom.join(', ')}. We will try to find a tutor for it.</p>}
+      {picked.length > 0 && <p className="meta" style={{ marginTop: 6, fontWeight: 700 }}>You asked for: {picked.join(', ')}</p>}
       <input type="hidden" name="extraSubject" value={value} />
-      <p className="meta" style={{ marginTop: 6 }}>The subjects shown are ones our tutors teach. Tell us and we will let your tutor know. Maths and Physical Sciences are what the plan covers.</p>
     </div>
   )
 }
