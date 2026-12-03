@@ -33,53 +33,44 @@ export default function Certificate({ award, name, sigs }: { award: Award; name:
   const { c, deep, tint } = s
   const left = sigs.find(x => x.title === 'Founder') || sigs[0]
   const right = sigs.find(x => x.title === 'Co-founder') || sigs[1]
-  const extra: Record<string, any> = {
-    double: <div style={{ position: 'absolute', inset: 46, border: `1px solid ${c}`, opacity: 0.55 }} />,
-    dots: <div style={{ position: 'absolute', inset: 48, border: `2px dotted ${c}` }} />,
-    brackets: <>{[['left:52px;top:52px', 'borderRight:0;borderBottom:0'], ['right:52px;top:52px', 'borderLeft:0;borderBottom:0'], ['left:52px;bottom:52px', 'borderRight:0;borderTop:0'], ['right:52px;bottom:52px', 'borderLeft:0;borderTop:0']].map(([p, b], i) => {
-      const st: any = { position: 'absolute', width: 70, height: 70, border: `5px solid ${c}` }
-      p.split(';').forEach(x => { const [k, v] = x.split(':'); st[k] = parseInt(v) })
-      b.split(';').forEach(x => { const [k, v] = x.split(':'); st[k] = v })
-      return <div key={i} style={st} />
-    })}</>,
-    band: <><div style={{ position: 'absolute', left: 26, top: 26, bottom: 26, width: 34, background: deep }} /><div style={{ position: 'absolute', right: 26, top: 26, bottom: 26, width: 34, background: deep }} /></>,
-    ribbon: <><div style={{ position: 'absolute', left: 26, right: 26, top: 26, height: 34, background: deep }} /><div style={{ position: 'absolute', left: 26, right: 26, bottom: 26, height: 34, background: deep }} /></>,
-    plain: <><div style={{ position: 'absolute', inset: 26, background: tint, opacity: 0.5 }} /><div style={{ position: 'absolute', inset: 50, background: '#fff' }} /></>,
-  }
+  const GOLD = '#B8892B'
+  const serif = "'Fraunces',Georgia,serif"
+  const corner = (pos: any, bd: any) => <div style={{ position: 'absolute', width: 70, height: 70, border: `2px solid ${GOLD}`, ...pos, ...bd }} />
   return (
-    <div style={{ width: 1123, height: 794, boxSizing: 'border-box', background: '#fff', position: 'relative', overflow: 'hidden', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif", color: '#1E1647' }}>
-      <div style={{ position: 'absolute', inset: 26, border: `3px solid ${deep}` }} />
-      <div style={{ position: 'absolute', inset: 38, border: `1px solid ${c}` }} />
-      {extra[s.frame]}
-      <div style={{ position: 'absolute', left: 361, top: 210, opacity: 0.06 }}><Emblem kind={s.emblem} size={400} color={c} /></div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 84, textAlign: 'center' }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
-          <img src="/icon-192.png" alt="" width={44} height={44} style={{ borderRadius: 10 }} />
-          <div style={{ fontWeight: 800, fontSize: 15, letterSpacing: 5, color: deep }}>AID &amp; ACE TUTORING</div>
-        </div>
+    <div style={{ width: 1123, height: 794, boxSizing: 'border-box', background: `linear-gradient(180deg, ${tint} 0%, #fff 58%)`, position: 'relative', overflow: 'hidden', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif", color: '#1E1647' }}>
+      <div style={{ position: 'absolute', inset: 0, border: `16px solid ${c}`, boxSizing: 'border-box' }} />
+      <div style={{ position: 'absolute', inset: 28, border: `2px solid ${GOLD}` }} />
+      {corner({ left: 44, top: 44 }, { borderRight: 0, borderBottom: 0 })}
+      {corner({ right: 44, top: 44 }, { borderLeft: 0, borderBottom: 0 })}
+      {corner({ left: 44, bottom: 44 }, { borderRight: 0, borderTop: 0 })}
+      {corner({ right: 44, bottom: 44 }, { borderLeft: 0, borderTop: 0 })}
+      <div style={{ position: 'absolute', left: 331, top: 190, opacity: 0.07 }}><Emblem kind={s.emblem} size={460} color={c} /></div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 50, textAlign: 'center' }}>
+        <img src="/logo.png" alt="" width={84} height={84} style={{ borderRadius: 18, boxShadow: '0 6px 16px rgba(30,22,71,.18)' }} />
+        <div style={{ fontWeight: 800, fontSize: 24, letterSpacing: 3, color: deep, marginTop: 10 }}>AID &amp; ACE TUTORING</div>
+        <div style={{ fontWeight: 700, fontSize: 11.5, letterSpacing: 5, color: c, marginTop: 4 }}>LEARN · GROW · SUCCEED</div>
       </div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 152, textAlign: 'center' }}>
-        <div style={{ fontFamily: "'Fraunces',Georgia,serif", fontWeight: 600, fontSize: 44, lineHeight: 1.1, color: deep, letterSpacing: 1 }}>{s.heading}</div>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, marginTop: 14 }}><div style={{ width: 90, height: 1, background: c }} /><div style={{ width: 7, height: 7, transform: 'rotate(45deg)', background: c }} /><div style={{ width: 90, height: 1, background: c }} /></div>
-        <div style={{ fontFamily: "'Fraunces',Georgia,serif", fontSize: 19, fontStyle: 'italic', fontWeight: 500, color: '#4F4878', marginTop: 22 }}>This certificate is proudly presented to</div>
-        <div style={{ fontFamily: "'Fraunces',Georgia,serif", fontWeight: 600, fontSize: name.length > 22 ? 52 : 66, lineHeight: 1.1, color: deep, marginTop: 14 }}>{name}</div>
-        <div style={{ width: 460, height: 1, background: deep, margin: '10px auto 0' }} />
-        <div className="cert-award" style={{ fontSize: 20, lineHeight: 1.5, fontWeight: 600, marginTop: 20, ['--cc' as any]: c }} dangerouslySetInnerHTML={{ __html: w.award }} />
-        <div style={{ fontSize: 15.5, lineHeight: 1.45, color: '#4F4878', fontWeight: 600, marginTop: 4, padding: '0 160px' }} dangerouslySetInnerHTML={{ __html: w.line2 }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 224, textAlign: 'center' }}>
+        <div style={{ fontFamily: serif, fontWeight: 700, fontSize: 46, lineHeight: 1.1, color: GOLD, letterSpacing: 3 }}>CERTIFICATE OF ACHIEVEMENT</div>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginTop: 12, background: c, color: '#fff', borderRadius: 999, padding: '7px 22px', fontWeight: 800, fontSize: 14, letterSpacing: 2.5 }}><Emblem kind={s.emblem} size={18} />{s.seal}</div>
+        <div style={{ fontFamily: serif, fontSize: 18, fontStyle: 'italic', fontWeight: 500, color: '#4F4878', marginTop: 16 }}>This certificate is proudly presented to</div>
+        <div style={{ fontFamily: serif, fontWeight: 600, fontSize: name.length > 22 ? 48 : 60, lineHeight: 1.1, color: deep, marginTop: 8 }}>{name}</div>
+        <div style={{ width: 460, height: 2, background: deep, margin: '8px auto 0' }} />
+        <div className="cert-award" style={{ fontSize: 19, lineHeight: 1.45, fontWeight: 600, marginTop: 14, ['--cc' as any]: c }} dangerouslySetInnerHTML={{ __html: w.award }} />
+        <div style={{ fontSize: 15, lineHeight: 1.4, color: '#4F4878', fontWeight: 600, marginTop: 4, padding: '0 160px' }} dangerouslySetInnerHTML={{ __html: w.line2 }} />
       </div>
-      <div style={{ position: 'absolute', left: 130, right: 130, bottom: 96, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+      <div style={{ position: 'absolute', left: 120, right: 120, bottom: 84, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
         <div style={{ width: 250, textAlign: 'center' }}><Signature sig={left} /><div style={{ height: 1, background: '#1E1647', marginTop: 2 }} /><div style={{ fontSize: 14.5, fontWeight: 800, marginTop: 6 }}>{left?.full_name || 'Lufuno Pearl Moyo'}</div><div style={{ fontSize: 12.5, fontWeight: 600, color: '#4F4878' }}>{left?.title || 'Founder'}</div></div>
-        <div style={{ position: 'relative', width: 120, height: 140 }}>
-          <div style={{ position: 'absolute', left: 22, top: 86, width: 30, height: 54, background: deep, transform: 'rotate(14deg)' }} />
-          <div style={{ position: 'absolute', left: 68, top: 86, width: 30, height: 54, background: deep, transform: 'rotate(-14deg)' }} />
-          <div style={{ position: 'absolute', left: 0, top: 0, width: 120, height: 120, borderRadius: '50%', background: c, boxShadow: `0 0 0 4px #fff, 0 0 0 6px ${c}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
-            <Emblem kind={s.emblem} size={46} />
-            <div style={{ fontWeight: 800, fontSize: 9.5, letterSpacing: 1.4, marginTop: 4, textAlign: 'center', padding: '0 10px' }}>{s.seal}</div>
+        <div style={{ position: 'relative', width: 110, height: 130 }}>
+          <div style={{ position: 'absolute', left: 20, top: 80, width: 28, height: 50, background: c, transform: 'rotate(14deg)' }} />
+          <div style={{ position: 'absolute', left: 62, top: 80, width: 28, height: 50, background: c, transform: 'rotate(-14deg)' }} />
+          <div style={{ position: 'absolute', left: 0, top: 0, width: 110, height: 110, borderRadius: '50%', background: `radial-gradient(circle at 35% 30%, #F6DE8D, ${GOLD})`, boxShadow: `0 0 0 4px #fff, 0 0 0 6px ${GOLD}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 82, height: 82, borderRadius: '50%', background: c, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Emblem kind={s.emblem} size={44} /></div>
           </div>
         </div>
         <div style={{ width: 250, textAlign: 'center' }}><Signature sig={right} /><div style={{ height: 1, background: '#1E1647', marginTop: 2 }} /><div style={{ fontSize: 14.5, fontWeight: 800, marginTop: 6 }}>{right?.full_name || 'Neliswa Jones'}</div><div style={{ fontSize: 12.5, fontWeight: 600, color: '#4F4878' }}>{right?.title || 'Co-founder'}</div></div>
       </div>
-      <div style={{ position: 'absolute', left: 0, right: 0, bottom: 58, textAlign: 'center', fontSize: 11.5, fontWeight: 600, color: '#4F4878', letterSpacing: 0.3 }}>Signed digitally by the founders · No. {certNo(award)}</div>
+      <div style={{ position: 'absolute', left: 0, right: 0, bottom: 46, textAlign: 'center', fontSize: 11, fontWeight: 700, color: '#6b6790', letterSpacing: 1.5 }}>SIGNED DIGITALLY BY THE FOUNDERS · No. {certNo(award)}</div>
     </div>
   )
 }

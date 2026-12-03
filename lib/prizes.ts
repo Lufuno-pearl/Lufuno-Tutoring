@@ -32,7 +32,7 @@ export type AwardStyle = { c: string; deep: string; tint: string; emblem: Emblem
 // Colours stay away from pink, gold and green, so no prize looks like it is for one group of students.
 export function styleFor(a: Pick<Award, 'kind' | 'level' | 'subject'>): AwardStyle {
   if (a.kind === 'improved') return { c: '#6B4FD8', deep: '#2E1A72', tint: '#EFE9FF', emblem: 'up', frame: 'double', heading: 'CERTIFICATE OF IMPROVEMENT', seal: 'MOST IMPROVED', code: 'MI' }
-  if (a.kind === 'never_missed') return { c: '#2F6BE0', deep: '#10244B', tint: '#E6EEFC', emblem: 'cal', frame: 'dots', heading: 'CERTIFICATE OF COMMITMENT', seal: 'EVERY SESSION', code: 'NM' }
+  if (a.kind === 'never_missed') return { c: '#2F6BE0', deep: '#10244B', tint: '#E6EEFC', emblem: 'cal', frame: 'dots', heading: 'CERTIFICATE OF COMMITMENT', seal: 'CONSISTENCY', code: 'NM' }
   if (a.kind === 'tutor_choice') return { c: '#D6452F', deep: '#4A1426', tint: '#FCEBE6', emblem: 'heart', frame: 'brackets', heading: "TUTOR'S CHOICE AWARD", seal: "TUTOR'S CHOICE", code: 'TC' }
   const s = (a.subject || '').toLowerCase()
   if (a.level === 'hs' && s.startsWith('math')) return { c: '#0E7490', deep: '#083344', tint: '#E0F2F7', emblem: 'pi', frame: 'band', heading: 'CERTIFICATE OF EXCELLENCE', seal: 'TOP MATHEMATICS', code: 'TM' }
