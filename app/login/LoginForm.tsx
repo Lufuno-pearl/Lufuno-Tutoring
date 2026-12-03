@@ -18,7 +18,15 @@ export default function LoginForm() {
   const [agreed, setAgreed] = useState(false)
   const [sex, setSex] = useState<'' | 'female' | 'male'>('')
   const [pic, setPic] = useState('')
-  useEffect(() => { setPic(Math.random() < 0.5 ? '/welcome/login-girl.jpg' : '/welcome/login-boy.jpg') }, [])
+  useEffect(() => {
+    let saved = ''
+    try { saved = localStorage.getItem('aa-sex') || '' } catch (e) {}
+    setPic(saved === 'male' ? '/welcome/login-boy.jpg' : saved === 'female' ? '/welcome/login-girl.jpg' : Math.random() < 0.5 ? '/welcome/login-girl.jpg' : '/welcome/login-boy.jpg')
+  }, [])
+  function pickSex(v: 'female' | 'male') {
+    setSex(v); setPic(v === 'male' ? '/welcome/login-boy.jpg' : '/welcome/login-girl.jpg')
+    try { localStorage.setItem('aa-sex', v) } catch (e) {}
+  }
   const router = useRouter()
   const searchParams = useSearchParams()
   const tier = searchParams.get('tier')
@@ -94,7 +102,7 @@ export default function LoginForm() {
     <div className="wl">
       <h2 className="wl-title">{signup ? 'Welcome to Aid & Ace!' : 'Welcome back!'}</h2>
       <p className="wl-sub">{signup ? "Let's get you set up. It takes a minute." : 'We missed you. Ready to fix the gaps?'}</p>
-      <div className="wl-photo">{(signup || pic) && <img src={signup ? '/welcome/signup.jpg' : pic} alt="Aid & Ace learners" />}</div>
+      <div className="wl-photo">{(signup || pic) && <img src={signup && !sex ? '/welcome/signup.jpg' : pic} alt="Aid & Ace learners" />}</div>
       <section className="wl-card">
         {success && <p className="wl-note wl-ok">{success}</p>}
         {signup && (tier === 'university' || tier === 'highschool') && (
@@ -114,8 +122,8 @@ export default function LoginForm() {
           <div className="wl-note">
             <div style={{ marginBottom: 8 }}>I am a</div>
             <div className="wl-seg">
-              <span className={sex === 'female' ? 'on' : ''} onClick={() => setSex('female')}>Girl</span>
-              <span className={sex === 'male' ? 'on' : ''} onClick={() => setSex('male')}>Boy</span>
+              <span className={sex === 'female' ? 'on' : ''} onClick={() => pickSex('female')}>Girl</span>
+              <span className={sex === 'male' ? 'on' : ''} onClick={() => pickSex('male')}>Boy</span>
             </div>
           </div>
         )}
