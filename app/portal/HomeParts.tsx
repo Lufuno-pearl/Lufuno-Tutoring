@@ -290,7 +290,7 @@ export function ReferBanner({ onOpen, subscribed, me, name }: { onOpen: () => vo
         <b>Learn together.<br />Do better.</b>
         <span>{subscribed ? 'Invite a friend and you both earn' : 'Get R50 off when you subscribe and friends join'}</span>
       </div>
-      <div className="bf-art" dangerouslySetInnerHTML={{ __html: friendsPair(me?.sex) }} />
+      <div className="bf-art"><img src="/welcome/highschool.jpg" alt="" style={{ width: '100%', height: 90, objectFit: 'cover', objectPosition: 'center 25%', borderRadius: 14, display: 'block' }} /></div>
     </div>
   )
 }

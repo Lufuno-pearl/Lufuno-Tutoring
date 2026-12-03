@@ -32,7 +32,7 @@ export default function FeelingCard({ name, look, sex, feeling, onChange }: { na
   return (
     <div className="panel feel-card">
       <div className="feel-top" onClick={() => setOpen(o => !o)} role="button">
-        <div className="feel-art art-box" dangerouslySetInnerHTML={{ __html: FuniArt.dreamyScene(L, feeling || 'Happy', 'f' + seed) }} />
+        <img src={sex === 'male' ? '/welcome/feeling-boy.jpg' : '/welcome/feeling-girl.jpg'} alt="" style={{ width: 68, height: 68, borderRadius: '50%', objectFit: 'cover', flex: 'none' }} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <b style={{ display: 'block', color: 'var(--purple-dark)' }}>How are you feeling about class?</b>
           <span className="meta" style={{ margin: 0 }}>{feeling ? `Right now: ${feeling}. Tap to change.` : 'Tell your tutor in one tap.'}</span>

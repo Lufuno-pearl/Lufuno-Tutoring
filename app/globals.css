@@ -605,7 +605,7 @@ nav .brand,.brand{color:var(--brand) !important;font-family:'Nunito',sans-serif 
 .in-chat .screen-head{display:none !important}
 .composer{position:sticky;bottom:6px;z-index:5;background:var(--card,#fff)}
 .banner-friends{display:flex;align-items:center;gap:6px;background:var(--tint);border-radius:22px;padding:6px 14px 6px 6px;margin:0 0 14px;cursor:pointer;overflow:hidden}
-.banner-friends .bf-art{flex:none;width:118px}
+.banner-friends .bf-art{flex:none;width:130px}
 .banner-friends .bf-art svg{width:100%;display:block}
 .banner-friends .bf-text{display:flex;flex-direction:column;min-width:0}
 .banner-friends b{color:var(--brand);font-size:1.02rem;line-height:1.2}

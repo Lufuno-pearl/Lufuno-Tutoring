@@ -884,6 +884,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
     if (!canTestPrep) {
       return (
         <div>
+          <img src="/welcome/home-header.jpg" alt="" style={{ width: '100%', height: 150, objectFit: 'cover', objectPosition: 'center 25%', borderRadius: 18, display: 'block', marginBottom: 12 }} />
                     <FeelingCard name={name || ''} look={me?.look} sex={me?.sex} feeling={me?.feeling} onChange={f => setMe((m: any) => ({ ...m, feeling: f }))} />
           {tier === 'highschool' && !hasSchool && <SchoolCard />}
           {payWaiting}
