@@ -54,7 +54,7 @@ export default function Certificate({ award, name, sigs }: { award: Award; name:
       <div style={{ position: 'absolute', left: 361, top: 210, opacity: 0.06 }}><Emblem kind={s.emblem} size={400} color={c} /></div>
       <div style={{ position: 'absolute', left: 0, right: 0, top: 84, textAlign: 'center' }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
-          <div style={{ width: 40, height: 40, borderRadius: 10, background: c, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Fraunces',Georgia,serif", fontWeight: 700, fontSize: 26 }}>A</div>
+          <img src="/icon-192.png" alt="" width={44} height={44} style={{ borderRadius: 10 }} />
           <div style={{ fontWeight: 800, fontSize: 15, letterSpacing: 5, color: deep }}>AID &amp; ACE TUTORING</div>
         </div>
       </div>

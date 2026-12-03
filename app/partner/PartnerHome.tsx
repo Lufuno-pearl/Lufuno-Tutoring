@@ -156,6 +156,7 @@ export default function PartnerHome({ avatarPath, me, feelingItems, streakRows, 
           {tile("Tutor's Choice", <Award size={36} color="#fff" />, 'linear-gradient(135deg, #E0956F, #C46B3E)', () => setSection('choice'), choiceBadge)}
           {tile('Subjects & Areas', <MapPin size={36} color="#fff" />, 'linear-gradient(135deg, #D96F8B, #B54767)', () => setSection('areas'))}
           {tile('My Earnings', <Wallet size={36} color="#fff" />, 'linear-gradient(135deg, #2E7D4F, #1F5C38)', () => router.push('/earnings'))}
+          {tile('Tutor Wear', <Award size={36} color="#fff" />, 'linear-gradient(135deg, #2E4BC6, #1B2F8F)', () => router.push('/wear'))}
           {tile('Appearance', <Settings size={36} color="#fff" />, 'linear-gradient(135deg, #D96FB5, #A8478F)', () => router.push('/appearance'))}
           {tile('Tutor Agreement', <ScrollText size={36} color="#fff" />, 'linear-gradient(135deg, #7A8FB0, #566B8F)', () => router.push('/terms/tutor'))}
         </div>
