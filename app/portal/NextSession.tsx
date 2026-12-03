@@ -57,6 +57,7 @@ export default function NextSession({ name, bookings, subs, scheduled, onRequest
       <div className="next-card">
         <div className="next-label"><CalendarClock size={16} /> Your next session</div>
         {!now && <div className="next-skeleton" />}
+        {now && !next && !classLink && <img src="/welcome/empty-session.jpg" alt="" style={{ width: '100%', height: 150, objectFit: 'cover', objectPosition: 'center 30%', borderRadius: 14, display: 'block', margin: '8px 0 10px' }} />}
         {now && next && (
           <>
             <div className="next-title">{next.b.subject}</div>

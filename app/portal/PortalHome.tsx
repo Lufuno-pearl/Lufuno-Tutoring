@@ -902,6 +902,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
 
     return (
       <div>
+        <img src="/welcome/home-header.jpg" alt="" style={{ width: '100%', height: 150, objectFit: 'cover', objectPosition: 'center 25%', borderRadius: 18, display: 'block', marginBottom: 12 }} />
                 <ReminderBar bookings={bookings || []} subs={subs || []} scheduled={scheduled || []} onOpen={() => { setTab('room'); setSection('menu'); scrollPageToTop() }} sex={me?.sex} />
         {((awards || []).length > 0 || (winners || []).length > 0) && <PrizeCard term={(winners || [])[0]?.term || (awards || [])[0]?.term || ''} mine={(awards || []).length} onOpen={() => { setSection('prizes'); scrollPageToTop() }} />}
         <StatTrio attendance={attendance || []} marks={marks || []} tests={testPreps || []} />

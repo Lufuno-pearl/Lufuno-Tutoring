@@ -132,6 +132,7 @@ export default function MarksView({ marks, subjects, mode, studentId }: { marks:
         </div>
       )}
 
+      {marks.length === 0 && !tutorMode && <img src="/welcome/marks.jpg" alt="" style={{ width: '100%', height: 170, objectFit: 'cover', objectPosition: 'center 30%', borderRadius: 16, display: 'block', marginBottom: 10 }} />}
       {marks.length === 0 && <p className="meta">{tutorMode ? 'No marks recorded for this student yet.' : 'No marks yet. Add your first one below, or your tutor will add marks from your sessions.'}</p>}
       {marks.length > 0 && <p className="meta">Solid bars are marks set by your tutor. Lighter bars are marks from school.</p>}
 
