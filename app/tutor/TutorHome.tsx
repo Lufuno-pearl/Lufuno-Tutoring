@@ -1,4 +1,5 @@
 'use client'
+import { tileGradient } from '../tilePalette'
 import ClassFeelings from '../character/ClassFeelings'
 import { PageTitle, Row, Pill, Tone, NavRow, LevelBrowser, Seg } from '../ui'
 import Avatar from '../Avatar'
@@ -230,7 +231,7 @@ function TutorInner({ goTab, openReports, owedThisMonth, videoOnly, section, set
     )
     const tile = (label: string, emoji: string, gradient: string, onClick: () => void, badge = 0) => (
       <div className="tile" style={{ cursor: 'pointer' }} onClick={onClick}>
-        <div className="tile-art" style={{ background: gradient, position: 'relative' }}>
+        <div className="tile-art" style={{ background: tileGradient(label), position: 'relative' }}>
           <FlatIcon e={emoji} size={40} />
           {badge > 0 && (
             <span style={{ position: 'absolute', top: 10, right: 12, background: '#A6443A', color: '#fff', fontSize: '0.75rem', borderRadius: 100, minWidth: 22, height: 22, padding: '0 5px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{badge}</span>

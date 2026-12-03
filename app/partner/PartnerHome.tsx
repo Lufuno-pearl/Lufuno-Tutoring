@@ -1,4 +1,5 @@
 'use client'
+import { tileGradient } from '../tilePalette'
 import ClassFeelings from '../character/ClassFeelings'
 import { PageTitle, NavRow } from '../ui'
 import FilesManager from '../tutor/FilesManager'
@@ -96,7 +97,7 @@ export default function PartnerHome({ avatarPath, me, feelingItems, streakRows, 
 
   const tile = (label: string, icon: ReactNode, gradient: string, onClick: () => void, badge?: number) => (
     <div className="tile" style={{ cursor: 'pointer' }} onClick={onClick}>
-      <div className="tile-art" style={{ background: gradient, position: 'relative' }}>
+      <div className="tile-art" style={{ background: tileGradient(label), position: 'relative' }}>
         {icon}
         {badge ? <Badge n={badge} /> : null}
       </div>

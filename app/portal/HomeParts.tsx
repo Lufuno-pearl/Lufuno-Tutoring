@@ -1,3 +1,4 @@
+import FlatIcon from '../FlatIcon'
 'use client'
 import { heroScene, friendsPair } from './scenes'
 import { useState, useEffect } from 'react'
@@ -250,7 +251,7 @@ export function WhatYouGet({ tier }: { tier: string }) {
       <div className="get-grid">
         {cards.map(c => (
           <div className="get-card" key={c[1]}>
-            <div className="get-emoji">{c[0]}</div>
+            <div className="get-emoji"><FlatIcon e={c[0]} size={30} color="#1D4ED8" /></div>
             <div className="get-title">{c[1]}</div>
             <div className="get-text">{c[2]}</div>
           </div>
