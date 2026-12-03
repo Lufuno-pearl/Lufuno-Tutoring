@@ -25,7 +25,7 @@ export default async function Home() {
 
       <Link href="/login?tier=university" style={{ textDecoration: 'none' }}>
         <div className="panel" style={{ padding: 28, marginBottom: 18 }}>
-          <GraduationCap size={40} color="#6E4FC7" strokeWidth={1.5} />
+          <GraduationCap size={40} color="#1D4ED8" strokeWidth={1.5} />
           <h3 style={{ margin: '10px 0 2px' }}>University Student</h3>
           <div className="meta">Basic Analysis, Calculus, Modelling, Stats & more</div>
         </div>
