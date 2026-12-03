@@ -17,6 +17,7 @@ export default async function WearPage() {
       <div className="backbar" role="button"><Link href="/partner" style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'inherit', textDecoration: 'none' }}><span style={{ fontSize: 22, lineHeight: 1 }}>&#8249;</span><span>Back</span></Link></div>
       <h2>Tutor Wear</h2>
       <p className="meta">Wear it when you teach. Prices include delivery. After you order, we send you the payment details.</p>
+      {isAdminEmail(user.email) && <p><Link href="/wear/orders" style={{ fontWeight: 700 }}>See all orders and who has paid ›</Link></p>}
       <WearShop />
     </div>
   )

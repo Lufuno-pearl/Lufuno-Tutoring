@@ -11,13 +11,13 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-mode="light" data-bg="plain" data-theme="royal" suppressHydrationWarning>
+    <html lang="en" data-mode="light" data-bg="plain" data-theme="midnight" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
-        <meta name="theme-color" content="#2E1A72" />
-        <script dangerouslySetInnerHTML={{ __html: "try{var d=document.documentElement,t=localStorage.getItem('aa-theme'),c=localStorage.getItem('aa-chatbg');d.dataset.mode='light';d.dataset.bg='plain';d.dataset.theme=(t==='midnight'||t==='ember'||t==='graphite')?t:'royal';d.dataset.chatbg=c||'doodles'}catch(e){}" }} />
+        <meta name="theme-color" content="#10244B" />
+        <script dangerouslySetInnerHTML={{ __html: "try{var d=document.documentElement,t=localStorage.getItem('aa-theme'),c=localStorage.getItem('aa-chatbg');d.dataset.mode='light';d.dataset.bg='plain';d.dataset.theme=(t==='royal'||t==='ember'||t==='graphite')?t:'midnight';d.dataset.chatbg=c||'doodles'}catch(e){}" }} />
       </head>
       <body>
         <nav>

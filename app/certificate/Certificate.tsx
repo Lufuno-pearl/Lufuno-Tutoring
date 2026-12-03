@@ -20,7 +20,7 @@ function Signature({ sig }: { sig?: Sig }) {
   if (!sig) return <div style={{ height: 62 }} />
   const d = cleanPath(sig.d)
   return (
-    <svg width={220} height={62} viewBox={`0 0 ${sig.w} ${sig.h}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label={`Signature of ${sig.full_name}`} fill="none" stroke="#1E1647" strokeWidth={Math.max(2, sig.w / 110)} strokeLinecap="round" strokeLinejoin="round">
+    <svg width={220} height={62} viewBox={`0 0 ${sig.w} ${sig.h}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label={`Signature of ${sig.full_name}`} fill="none" stroke="#0B1F4D" strokeWidth={Math.max(2, sig.w / 110)} strokeLinecap="round" strokeLinejoin="round">
       <path d={d} />
     </svg>
   )
@@ -37,7 +37,7 @@ export default function Certificate({ award, name, sigs }: { award: Award; name:
   const serif = "'Fraunces',Georgia,serif"
   const corner = (pos: any, bd: any) => <div style={{ position: 'absolute', width: 70, height: 70, border: `2px solid ${GOLD}`, ...pos, ...bd }} />
   return (
-    <div style={{ width: 1123, height: 794, boxSizing: 'border-box', background: `linear-gradient(180deg, ${tint} 0%, #fff 58%)`, position: 'relative', overflow: 'hidden', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif", color: '#1E1647' }}>
+    <div style={{ width: 1123, height: 794, boxSizing: 'border-box', background: `linear-gradient(180deg, ${tint} 0%, #fff 58%)`, position: 'relative', overflow: 'hidden', fontFamily: "'Plus Jakarta Sans',system-ui,sans-serif", color: '#0B1F4D' }}>
       <div style={{ position: 'absolute', inset: 0, border: `16px solid ${c}`, boxSizing: 'border-box' }} />
       <div style={{ position: 'absolute', inset: 28, border: `2px solid ${GOLD}` }} />
       {corner({ left: 44, top: 44 }, { borderRight: 0, borderBottom: 0 })}
@@ -53,14 +53,14 @@ export default function Certificate({ award, name, sigs }: { award: Award; name:
       <div style={{ position: 'absolute', left: 0, right: 0, top: 224, textAlign: 'center' }}>
         <div style={{ fontFamily: serif, fontWeight: 700, fontSize: 46, lineHeight: 1.1, color: GOLD, letterSpacing: 3 }}>CERTIFICATE OF ACHIEVEMENT</div>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginTop: 12, background: c, color: '#fff', borderRadius: 999, padding: '7px 22px', fontWeight: 800, fontSize: 14, letterSpacing: 2.5 }}><Emblem kind={s.emblem} size={18} />{s.seal}</div>
-        <div style={{ fontFamily: serif, fontSize: 18, fontStyle: 'italic', fontWeight: 500, color: '#4F4878', marginTop: 16 }}>This certificate is proudly presented to</div>
+        <div style={{ fontFamily: serif, fontSize: 18, fontStyle: 'italic', fontWeight: 500, color: '#44546F', marginTop: 16 }}>This certificate is proudly presented to</div>
         <div style={{ fontFamily: serif, fontWeight: 600, fontSize: name.length > 22 ? 48 : 60, lineHeight: 1.1, color: deep, marginTop: 8 }}>{name}</div>
         <div style={{ width: 460, height: 2, background: deep, margin: '8px auto 0' }} />
         <div className="cert-award" style={{ fontSize: 19, lineHeight: 1.45, fontWeight: 600, marginTop: 14, ['--cc' as any]: c }} dangerouslySetInnerHTML={{ __html: w.award }} />
-        <div style={{ fontSize: 15, lineHeight: 1.4, color: '#4F4878', fontWeight: 600, marginTop: 4, padding: '0 160px' }} dangerouslySetInnerHTML={{ __html: w.line2 }} />
+        <div style={{ fontSize: 15, lineHeight: 1.4, color: '#44546F', fontWeight: 600, marginTop: 4, padding: '0 160px' }} dangerouslySetInnerHTML={{ __html: w.line2 }} />
       </div>
       <div style={{ position: 'absolute', left: 120, right: 120, bottom: 84, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
-        <div style={{ width: 250, textAlign: 'center' }}><Signature sig={left} /><div style={{ height: 1, background: '#1E1647', marginTop: 2 }} /><div style={{ fontSize: 14.5, fontWeight: 800, marginTop: 6 }}>{left?.full_name || 'Lufuno Pearl Moyo'}</div><div style={{ fontSize: 12.5, fontWeight: 600, color: '#4F4878' }}>{left?.title || 'Founder'}</div></div>
+        <div style={{ width: 250, textAlign: 'center' }}><Signature sig={left} /><div style={{ height: 1, background: '#0B1F4D', marginTop: 2 }} /><div style={{ fontSize: 14.5, fontWeight: 800, marginTop: 6 }}>{left?.full_name || 'Lufuno Pearl Moyo'}</div><div style={{ fontSize: 12.5, fontWeight: 600, color: '#44546F' }}>{left?.title || 'Founder'}</div></div>
         <div style={{ position: 'relative', width: 110, height: 130 }}>
           <div style={{ position: 'absolute', left: 20, top: 80, width: 28, height: 50, background: c, transform: 'rotate(14deg)' }} />
           <div style={{ position: 'absolute', left: 62, top: 80, width: 28, height: 50, background: c, transform: 'rotate(-14deg)' }} />
@@ -68,7 +68,7 @@ export default function Certificate({ award, name, sigs }: { award: Award; name:
             <div style={{ width: 82, height: 82, borderRadius: '50%', background: c, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Emblem kind={s.emblem} size={44} /></div>
           </div>
         </div>
-        <div style={{ width: 250, textAlign: 'center' }}><Signature sig={right} /><div style={{ height: 1, background: '#1E1647', marginTop: 2 }} /><div style={{ fontSize: 14.5, fontWeight: 800, marginTop: 6 }}>{right?.full_name || 'Neliswa Jones'}</div><div style={{ fontSize: 12.5, fontWeight: 600, color: '#4F4878' }}>{right?.title || 'Co-founder'}</div></div>
+        <div style={{ width: 250, textAlign: 'center' }}><Signature sig={right} /><div style={{ height: 1, background: '#0B1F4D', marginTop: 2 }} /><div style={{ fontSize: 14.5, fontWeight: 800, marginTop: 6 }}>{right?.full_name || 'Neliswa Jones'}</div><div style={{ fontSize: 12.5, fontWeight: 600, color: '#44546F' }}>{right?.title || 'Co-founder'}</div></div>
       </div>
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 46, textAlign: 'center', fontSize: 11, fontWeight: 700, color: '#6b6790', letterSpacing: 1.5 }}>SIGNED DIGITALLY BY THE FOUNDERS · No. {certNo(award)}</div>
     </div>

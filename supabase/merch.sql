@@ -17,3 +17,6 @@ alter table public.merch_orders enable row level security;
 create policy "merch own read" on public.merch_orders for select to authenticated using (user_id = auth.uid() or is_staff());
 create policy "merch own insert" on public.merch_orders for insert to authenticated with check (user_id = auth.uid());
 create policy "merch staff update" on public.merch_orders for update to authenticated using (is_staff()) with check (is_staff());
+
+-- Owners can see who has paid. Status goes: requested -> paid -> delivered (or cancelled).
+-- Merch money is tracked on its own (separate from tutoring payments).

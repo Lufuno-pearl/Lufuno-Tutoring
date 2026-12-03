@@ -29,6 +29,7 @@ function Item({ p }: { p: Wear }) {
           </div>
         </>
       ) : <div style={{ height: 160, borderRadius: 12, background: '#eef0f6', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6b6790', fontWeight: 600 }}>Photos coming soon</div>}
+      {colour !== 'Royal Blue' && p.images.length > 0 && <p className="meta" style={{ marginTop: 6 }}>Photos show Royal Blue. {colour} has the same crest and print.</p>}
       <h3 style={{ margin: '14px 0 2px' }}>{p.name}</h3>
       <div style={{ fontSize: 26, fontWeight: 800 }}>R{p.price} <span style={{ fontSize: 14, color: '#16803c', fontWeight: 700 }}>delivery included</span></div>
       <p className="meta" style={{ marginTop: 4 }}>{p.note}</p>
