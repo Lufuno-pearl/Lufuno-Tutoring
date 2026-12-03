@@ -102,7 +102,7 @@ export default function LoginForm() {
     <div className="wl">
       <h2 className="wl-title">{signup ? 'Welcome to Aid & Ace!' : 'Welcome back!'}</h2>
       <p className="wl-sub">{signup ? "Let's get you set up. It takes a minute." : 'We missed you. Ready to fix the gaps?'}</p>
-      <div className="wl-photo">{(signup || pic) && <img src={signup && !sex ? '/welcome/signup.jpg' : pic} alt="Aid & Ace learners" />}</div>
+      <div className="wl-photo">{<img src={!signup ? '/welcome/highschool.jpg' : sex ? pic : '/welcome/signup.jpg'} alt="Aid & Ace learners" style={{ objectPosition: 'center 30%' }} />}</div>
       <section className="wl-card">
         {success && <p className="wl-note wl-ok">{success}</p>}
         {signup && (tier === 'university' || tier === 'highschool') && (
