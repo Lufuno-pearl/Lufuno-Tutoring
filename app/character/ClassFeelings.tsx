@@ -17,7 +17,7 @@ export default function ClassFeelings({ items, onOpen }: { items: Item[]; onOpen
   return (
     <div className="panel">
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div className="circle-art art-box" dangerouslySetInnerHTML={{ __html: scene }} />
+        <img src="/welcome/highschool.jpg" alt="" style={{ width: 84, height: 72, borderRadius: 14, objectFit: 'cover', flex: 'none' }} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <h4 style={{ margin: '0 0 8px' }}>How your students feel</h4>
           <div className="circle-stats">

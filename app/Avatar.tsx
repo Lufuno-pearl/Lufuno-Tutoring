@@ -34,7 +34,7 @@ export default function Avatar({ path, name, size = 44, refreshKey = 0, look, se
     <div style={{ width: size, height: size, borderRadius: '50%', overflow: 'hidden', flex: '0 0 auto', background: 'var(--soft, #EDE6FF)', boxShadow: '0 3px 10px rgba(122,95,208,.22)', border: '2px solid rgba(255,255,255,.85)' }}>
       {waiting ? null : url && path
         ? <img src={url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-        : <div aria-hidden="true" style={{ width: '100%', height: '100%', display: 'block' }} className="ava-fill" dangerouslySetInnerHTML={{ __html: svg }} />}
+        : <div aria-hidden="true" style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg,#2F6BE0,#1D4ED8)', color: '#fff', fontWeight: 800, fontSize: Math.max(12, Math.round(size * 0.42)) }}>{((name || '').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('') || 'A').toUpperCase()}</div>}
     </div>
   )
 }

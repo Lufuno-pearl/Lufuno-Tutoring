@@ -108,7 +108,6 @@ export default function PartnerStudents({ mode, feelingsByStudent, allSubs, sche
           <div style={{ display: 'flex', gap: 10, overflowX: 'auto', paddingBottom: 4 }}>
             {(feelingsByStudent[sid] || []).slice(0, 10).map((f: any, i: number) => (
               <div key={i} style={{ textAlign: 'center', flex: '0 0 auto', width: 54 }}>
-                <span className="art-box" style={{ width: 38, height: 38, display: 'block', margin: '0 auto' }} dangerouslySetInnerHTML={{ __html: FuniArt.feelingSVG(f.feeling) }} />
                 <div style={{ fontSize: '.62rem', fontWeight: 700, lineHeight: 1.2 }}>{f.feeling}</div>
                 <div className="meta" style={{ fontSize: '.6rem', margin: 0 }}>{new Date(f.created_at).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short' })}</div>
               </div>

@@ -37,7 +37,7 @@ export default function ResetPassword() {
     <div className="wl">
       <h2 className="wl-title">Choose a new password</h2>
       <p className="wl-sub">Then you are back in.</p>
-      <div className="wl-girl"><OwlDesk /></div>
+      <div className="wl-photo"><img src="/welcome/highschool.jpg" alt="" /></div>
       <section className="wl-card">
         {ready === 'checking' && <p className="wl-note">One moment…</p>}
         {ready === 'no' && (

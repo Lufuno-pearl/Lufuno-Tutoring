@@ -122,7 +122,6 @@ export function CountdownCard({ tests, onOpen }: { tests: any[]; onOpen: () => v
   const n = daysUntil(next.test_date)
   return (
     <div className="dont-card" onClick={onOpen}>
-      <CactusMascot />
       <div>
         <h3>Don&apos;t forget!</h3>
         <p>{n === 0 ? 'Your' : `In ${n} day${n === 1 ? '' : 's'}:`} {next.subject} {next.kind === 'exam' ? 'exam' : 'test'}{n === 0 ? ' is today' : ''}.</p>

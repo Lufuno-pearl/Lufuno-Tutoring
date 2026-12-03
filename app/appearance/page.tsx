@@ -101,8 +101,6 @@ export default function AppearancePage() {
       <h2 style={{ marginTop: 0 }}>Look and feel</h2>
       <p className="meta">Choose your character, theme and chat background. Saved on this phone.</p>
 
-      {uid && ready && <CharacterPicker uid={uid} name={name} onSaved={() => setBump(b => b + 1)} />}
-
       {uid && ready && (
         <div className="panel" style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <Avatar path={path} name={name} size={72} refreshKey={bump} />

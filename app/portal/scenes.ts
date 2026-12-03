@@ -16,21 +16,10 @@ function pair(sex: string | null | undefined) {
   return girlFirst ? { a: 'g', b: 'b' } : { a: 'b', b: 'g' }
 }
 
-export function heroScene(sex?: string | null) {
-  const p = pair(sex)
-  const draw = (k: string, x: number, y: number, s: number) => (k === 'g' ? girl(x, y, s) : boy(x, y, s))
-  return `<svg viewBox="0 0 170 150" width="100%" height="100%" aria-hidden="true">
-<circle cx="120" cy="40" r="62" style="fill:var(--deep2)"/><circle cx="150" cy="128" r="44" style="fill:var(--deep3)"/>
-<rect x="0" y="128" width="170" height="22" style="fill:var(--floor)"/>
-<rect x="14" y="108" width="150" height="26" rx="5" style="fill:var(--deep3)"/>
-${draw(p.a, 6, 32, 82)}${draw(p.b, 84, 36, 78)}
-<rect x="34" y="112" width="44" height="22" rx="4" style="fill:var(--pale)"/><rect x="40" y="118" width="32" height="3" rx="1.5" style="fill:var(--lt)"/><rect x="40" y="125" width="22" height="3" rx="1.5" style="fill:var(--lt)"/>
-<rect x="128" y="104" width="26" height="30" rx="3" style="fill:var(--brand)"/><rect x="133" y="110" width="16" height="3" rx="1.5" style="fill:var(--pale)"/>
-</svg>`
+export function heroScene(_sex?: string | null) {
+  return `<img src="/welcome/highschool.jpg" alt="" style="width:100%;height:100%;min-height:90px;object-fit:cover;object-position:center 25%;border-radius:14px;display:block" />`
 }
 
-export function friendsPair(sex?: string | null) {
-  const p = pair(sex)
-  const draw = (k: string, x: number, y: number, s: number) => (k === 'g' ? girl(x, y, s) : boy(x, y, s))
-  return `<svg viewBox="0 0 150 110" width="100%" aria-hidden="true"><circle cx="105" cy="30" r="46" style="fill:var(--deep2)"/>${draw(p.a, 0, 14, 96)}${draw(p.b, 54, 18, 92)}</svg>`
+export function friendsPair(_sex?: string | null) {
+  return `<img src="/welcome/highschool.jpg" alt="" style="width:100%;height:100%;min-height:90px;object-fit:cover;object-position:center 25%;border-radius:14px;display:block" />`
 }

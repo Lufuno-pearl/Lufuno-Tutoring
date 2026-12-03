@@ -43,7 +43,6 @@ export default function FeelingCard({ name, look, sex, feeling, onChange }: { na
           <div className="feel-grid">
             {FEELINGS.map(f => (
               <button key={f} className={feeling === f ? 'on' : ''} disabled={busy} onClick={() => pick(f)}>
-                <span className="art-box" style={{ width: 42, height: 42, display: 'block' }} dangerouslySetInnerHTML={{ __html: FuniArt.feelingSVG(f) }} />
                 {f}
               </button>
             ))}

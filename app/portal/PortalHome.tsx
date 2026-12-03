@@ -740,7 +740,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
         <div>
           {lockBanner}
           <div className="panel circle-card">
-            <div className="circle-art art-box" dangerouslySetInnerHTML={{ __html: FuniArt.dreamyScene(L, me?.feeling || 'Happy', 'hub' + (name || '')) }} />
+            <img src={me?.sex === 'male' ? '/welcome/feeling-boy.jpg' : '/welcome/feeling-girl.jpg'} alt="" style={{ width: 72, height: 72, borderRadius: '50%', objectFit: 'cover', flex: 'none' }} />
             <div style={{ flex: 1, minWidth: 0 }}>
               <h4 style={{ margin: '0 0 8px' }}>Your tutor circle</h4>
               <div className="circle-stats">
