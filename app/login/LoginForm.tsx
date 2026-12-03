@@ -1,10 +1,9 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Eye, EyeOff, Mail, Lock, User } from 'lucide-react'
 import { createClient } from '../../lib/supabase/client'
 import { isAdminEmail } from '../../lib/admin'
-import { OwlDesk } from './Welcome'
 
 export default function LoginForm() {
   const [mode, setMode] = useState<'signup' | 'signin'>('signin')
@@ -18,6 +17,8 @@ export default function LoginForm() {
   const [loading, setLoading] = useState(false)
   const [agreed, setAgreed] = useState(false)
   const [sex, setSex] = useState<'' | 'female' | 'male'>('')
+  const [pic, setPic] = useState('/welcome/login-girl.jpg')
+  useEffect(() => { setPic(Math.random() < 0.5 ? '/welcome/login-girl.jpg' : '/welcome/login-boy.jpg') }, [])
   const router = useRouter()
   const searchParams = useSearchParams()
   const tier = searchParams.get('tier')
@@ -93,7 +94,7 @@ export default function LoginForm() {
     <div className="wl">
       <h2 className="wl-title">{signup ? 'Welcome to Aid & Ace!' : 'Welcome back!'}</h2>
       <p className="wl-sub">{signup ? "Let's get you set up. It takes a minute." : 'We missed you. Ready to fix the gaps?'}</p>
-      <div className="wl-girl"><OwlDesk /></div>
+      <div className="wl-photo"><img src={signup ? '/welcome/signup.jpg' : pic} alt="Aid & Ace learners" /></div>
       <section className="wl-card">
         {success && <p className="wl-note wl-ok">{success}</p>}
         {signup && (tier === 'university' || tier === 'highschool') && (

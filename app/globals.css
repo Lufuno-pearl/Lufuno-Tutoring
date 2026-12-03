@@ -795,3 +795,16 @@ html[data-theme="graphite"]{--mute:#4B5366;--muted:#4B5366}
   .cert-fit{width:1123px !important;height:794px !important;box-shadow:none !important;border-radius:0 !important}
   .cert-page{transform:none !important}
 }
+
+/* Blue and gold login (no purple) */
+.wl-title{color:#1D4ED8}.wl-sub{color:#44546F}
+.wl-photo{margin:14px 18px -34px;position:relative;z-index:1;border-radius:24px;overflow:hidden;box-shadow:0 8px 22px rgba(11,31,77,.25)}
+.wl-photo img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.wl-field i{background:#1D4ED8}
+.wl-btn{background:linear-gradient(#2F6BE0,#1D4ED8);box-shadow:0 6px 0 #1238A0,0 10px 14px rgba(29,78,216,.3)}
+.wl-btn:active{box-shadow:0 3px 0 #1238A0}
+.wl-note{background:#EAF0FF;border-color:#B5C8F5;color:#1D3F9A}
+.wl-ok{background:#DCEEE0;border-color:#9ccaa8;color:#245c36}
+.wl-agree{color:#44546F}.wl-agree a,.wl-switch span{color:#1D4ED8}.wl-forgot,.wl-switch{color:#44546F}
+.wl-seg{background:#E3EBFB}.wl-seg span{color:#44546F}.wl-seg span.on{color:#1D4ED8;box-shadow:0 2px 6px rgba(29,78,216,.2)}
+.wl-eye{color:#6B7A99}
