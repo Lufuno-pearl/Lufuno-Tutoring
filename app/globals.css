@@ -798,7 +798,7 @@ html[data-theme="graphite"]{--mute:#4B5366;--muted:#4B5366}
 
 /* Blue and gold login (no purple) */
 .wl-title{color:#1D4ED8}.wl-sub{color:#44546F}
-.wl-photo{margin:14px 18px -34px;position:relative;z-index:1;border-radius:24px;overflow:hidden;box-shadow:0 8px 22px rgba(11,31,77,.25)}
+.wl-photo{min-height:200px;background:#E3EBFB;margin:14px 18px -34px;position:relative;z-index:1;border-radius:24px;overflow:hidden;box-shadow:0 8px 22px rgba(11,31,77,.25)}
 .wl-photo img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
 .wl-field i{background:#1D4ED8}
 .wl-btn{background:linear-gradient(#2F6BE0,#1D4ED8);box-shadow:0 6px 0 #1238A0,0 10px 14px rgba(29,78,216,.3)}
