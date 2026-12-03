@@ -1,4 +1,5 @@
 'use client'
+import Avatar from '../Avatar'
 import { useState } from 'react'
 import { createClient } from '../../lib/supabase/client'
 import { FuniArt } from '../avatarArt'
@@ -6,7 +7,7 @@ import { FuniArt } from '../avatarArt'
 export const FEELINGS: string[] = FuniArt.FEELINGS
 
 // "How are you feeling about class?" Six faces. Tutors see the choice next to the student's name.
-export default function FeelingCard({ name, look, sex, feeling, onChange }: { name: string; look: any; sex: string | null; feeling: string | null; onChange: (f: string) => void }) {
+export default function FeelingCard({ name, look, sex, feeling, onChange, avatarPath }: { avatarPath?: string | null; name: string; look: any; sex: string | null; feeling: string | null; onChange: (f: string) => void }) {
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState('')
@@ -32,7 +33,7 @@ export default function FeelingCard({ name, look, sex, feeling, onChange }: { na
   return (
     <div className="panel feel-card">
       <div className="feel-top" onClick={() => setOpen(o => !o)} role="button">
-        <img src={sex === 'male' ? '/welcome/feeling-boy.jpg' : '/welcome/feeling-girl.jpg'} alt="" style={{ width: 68, height: 68, borderRadius: '50%', objectFit: 'cover', flex: 'none' }} />
+        <Avatar path={avatarPath} name={name} size={64} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <b style={{ display: 'block', color: 'var(--purple-dark)' }}>How are you feeling about class?</b>
           <span className="meta" style={{ margin: 0 }}>{feeling ? `Right now: ${feeling}. Tap to change.` : 'Tell your tutor in one tap.'}</span>

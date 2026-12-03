@@ -741,7 +741,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
         <div>
           {lockBanner}
           <div className="panel circle-card">
-            <img src={me?.sex === 'male' ? '/welcome/feeling-boy.jpg' : '/welcome/feeling-girl.jpg'} alt="" style={{ width: 72, height: 72, borderRadius: '50%', objectFit: 'cover', flex: 'none' }} />
+            <Avatar path={avatarPath} name={name || ''} size={72} />
             <div style={{ flex: 1, minWidth: 0 }}>
               <h4 style={{ margin: '0 0 8px' }}>Your tutor circle</h4>
               <div className="circle-stats">
@@ -751,7 +751,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
             </div>
           </div>
           <button className="btn btn-primary" style={{ width: '100%', marginBottom: 14 }} onClick={() => setSection('history')}>View my bookings</button>
-          <FeelingCard name={name || ''} look={me?.look} sex={me?.sex} feeling={me?.feeling} onChange={f => setMe((m: any) => ({ ...m, feeling: f }))} />
+          <FeelingCard avatarPath={avatarPath} name={name || ''} look={me?.look} sex={me?.sex} feeling={me?.feeling} onChange={f => setMe((m: any) => ({ ...m, feeling: f }))} />
           <div className="sec-title">Quick actions</div>
           <div className="card-grid g3">
             {tile('Request tutoring', '🙋', 'linear-gradient(135deg, #8B6FD9, #6E4FC7)', () => setSection('book'), 'book')}
@@ -886,7 +886,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
       return (
         <div>
           <img src="/welcome/home-header.jpg" alt="" style={{ width: '100%', height: 150, objectFit: 'cover', objectPosition: 'center 25%', borderRadius: 18, display: 'block', marginBottom: 12 }} />
-                    <FeelingCard name={name || ''} look={me?.look} sex={me?.sex} feeling={me?.feeling} onChange={f => setMe((m: any) => ({ ...m, feeling: f }))} />
+                    <FeelingCard avatarPath={avatarPath} name={name || ''} look={me?.look} sex={me?.sex} feeling={me?.feeling} onChange={f => setMe((m: any) => ({ ...m, feeling: f }))} />
           {tier === 'highschool' && !hasSchool && <SchoolCard />}
           {payWaiting}
           <RateTutor due={ratingDue || []} submit={actions.submitRating} />
@@ -909,7 +909,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
         {((awards || []).length > 0 || (winners || []).length > 0) && <PrizeCard term={(winners || [])[0]?.term || (awards || [])[0]?.term || ''} mine={(awards || []).length} onOpen={() => { setSection('prizes'); scrollPageToTop() }} />}
         <StatTrio attendance={attendance || []} marks={marks || []} tests={testPreps || []} />
         <ThisWeek bookings={bookings || []} subs={subs || []} scheduled={scheduled || []} />
-        <FeelingCard name={name || ''} look={me?.look} sex={me?.sex} feeling={me?.feeling} onChange={f => setMe((m: any) => ({ ...m, feeling: f }))} />
+        <FeelingCard avatarPath={avatarPath} name={name || ''} look={me?.look} sex={me?.sex} feeling={me?.feeling} onChange={f => setMe((m: any) => ({ ...m, feeling: f }))} />
         <XpCard attendance={attendance || []} marks={marks || []} onOpen={() => { setSection('badges'); scrollPageToTop() }} />
         {tier === 'highschool' && !hasSchool && <SchoolCard />}
         {payWaiting}
@@ -1333,6 +1333,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
       <div>
         <Back />
         <PageTitle title="My marks" sub="Your progress" />
+        <img src="/welcome/marks.jpg" alt="" style={{ width: '100%', height: 150, objectFit: 'cover', objectPosition: 'center 30%', borderRadius: 16, display: 'block', marginBottom: 12 }} />
         {canTestPrep ? (
           <MarksView marks={marks || []} subjects={markSubjects} mode="student" />
         ) : (
@@ -1372,6 +1373,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
       <div>
         <Back />
         <PageTitle title="Bookings" sub="And attendance" />
+        <img src="/welcome/empty-session.jpg" alt="" style={{ width: '100%', height: 150, objectFit: 'cover', objectPosition: 'center 30%', borderRadius: 16, display: 'block', marginBottom: 12 }} />
         <BookingsView bookings={bookings || []} subs={subs || []} orders={orders || []} attendance={attendance || []} scheduled={scheduled || []} onPay={() => setSection(orders && orders.some((o: any) => o.status === 'pending') && locked ? 'packs' : 'book')} />
       </div>
     )
