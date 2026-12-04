@@ -45,6 +45,7 @@ import { payfastAvailable, startPayfast } from './payActions'
 import { BADGES, earnedBadges } from '../../lib/xp'
 import { Check, Flame, Star, TrendingUp as TrendIcon, Award, Trophy } from 'lucide-react'
 import { hsPrice, hsSessions, toSessionType, EXTRA_PRICE, EXTRA_MAX, UNI_PRICE, GROUP_MAX, SessionType } from '../../lib/pricing'
+import PhotoBanner from './PhotoBanner'
 
 
 type Section = 'menu' | 'badges' | 'book' | 'packs' | 'chat' | 'history' | 'video' | 'guide' | 'homework' | 'referral' | 'testprep' | 'qotd' | 'marks' | 'school' | 'files' | 'prizes' | 'parent'
@@ -778,6 +779,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
     if (tab === 'room') {
       return (
         <div>
+          <PhotoBanner name="headphones-girl" />
           <JoinCard showEmpty />
           {canTestPrep && <NextSession name={name || ''} bookings={bookings || []} subs={subs || []} scheduled={scheduled || []} onRequest={() => setSection('book')} />}
         </div>
@@ -982,6 +984,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
     return (
       <div>
         <Back />
+        <PhotoBanner name="classroom" />
         {thankYou && (
           <div className="panel" style={{ background: '#DCEEE0', textAlign: 'center' }}>
             <p style={{ margin: 0, fontWeight: 600 }}>{thankYou}</p>
@@ -1088,6 +1091,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
   return (
     <div>
       <Back />
+        <PhotoBanner name="video-lesson" />
       <PageTitle title="Video lessons" sub="Watch, pause, repeat" />
       <VideoLessons hasLessons={(myVideoSubjects || []).length > 0} lessons={<MyVideos subjects={myVideoSubjects || []} />} isHS={tier === 'highschool'} requests={videoTopicRequests || []}
         requestBox={tier === 'highschool' ? (hasActiveSub ? <VideoTopicBox subjectOptions={allowedSubjects} requestVideoTopic={requestVideoTopic} myRequests={[]} /> : (
@@ -1195,6 +1199,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
     return (
       <div>
         <Back />
+        <PhotoBanner name="binder-girl" />
         <PageTitle title="Study packs" sub="Fact sheets, formulas and practice" />
         <div className="panel" style={{ background: 'linear-gradient(135deg,#7b5cff,#a78bfa)', color: '#fff', border: 0, borderRadius: 20 }}>
           <h4 style={{ margin: 0, color: '#fff' }}>Ask for a pack</h4>
@@ -1217,6 +1222,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
     return (
       <div>
         <Back />
+        <PhotoBanner name="pair-papers" />
         <FilesView />
       </div>
     )
@@ -1226,6 +1232,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
     return (
       <div>
         <Back />
+        <PhotoBanner name="girl-desk" />
         <PageTitle title="Parent link" sub="Share your progress with a parent" />
         <ParentLink userId={actions.userId} />
       </div>
@@ -1236,6 +1243,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
     return (
       <div>
         <Back />
+        <PhotoBanner name="certificate" />
         <PageTitle title="Prizes" sub="Winners and your certificates" />
         <PrizesView awards={awards || []} winners={winners || []} />
       </div>
@@ -1249,6 +1257,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
     return (
       <div>
         <Back />
+        <PhotoBanner name="medal-girl" />
         <PageTitle title="Badges & level" sub="Collect them all" />
         <XpCard attendance={attendance || []} marks={marks || []} onOpen={() => {}} />
         <div className="panel">
@@ -1276,6 +1285,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
     return (
       <div>
         <Back />
+        <PhotoBanner name="whiteboard-boy" />
         {hasActiveSub ? (
           <HomeworkBox userId={actions.userId} subjectOptions={allowedSubjects} submitHomework={submitHomework} myRequests={homeworkRequests || []} />
         ) : (
@@ -1292,6 +1302,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
     return (
       <div>
         <Back />
+        <PhotoBanner name="school-gate" />
         <PageTitle title="My school" />
         <SchoolCard editing initialSchool={mySchool || ''} initialProvince={myProvince || ''} />
       </div>
@@ -1302,6 +1313,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
     return (
       <div>
         <Back />
+        <PhotoBanner name="highfive-boys" />
         <ReferralBox subscribed={!!canTestPrep} onRequest={() => setSection('book')} />
       </div>
     )
@@ -1311,6 +1323,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
     return (
       <div>
         <Back />
+        <PhotoBanner name="boy-highlight2" />
         <PageTitle title="Question of the day" sub="+10 XP for trying" />
         {canTestPrep ? (
           <QuestionOfDay tier={tier} />
@@ -1333,7 +1346,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
       <div>
         <Back />
         <PageTitle title="My marks" sub="Your progress" />
-        <img src="/welcome/marks.jpg" alt="" style={{ width: '100%', height: 150, objectFit: 'cover', objectPosition: 'center 30%', borderRadius: 16, display: 'block', marginBottom: 12 }} />
+        <PhotoBanner name="progress-girl" pos="center 25%" />
         {canTestPrep ? (
           <MarksView marks={marks || []} subjects={markSubjects} mode="student" />
         ) : (
@@ -1354,6 +1367,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
     return (
       <div>
         <Back />
+        <PhotoBanner name="boy-highlight" />
         <PageTitle title="Test & exam prep" sub="What is coming" />
         {canTestPrep ? (
           <TestPrep rows={testPreps || []} subjects={subjectOptions} />
@@ -1372,6 +1386,7 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
     return (
       <div>
         <Back />
+        <PhotoBanner name="boy-calendar" />
         <PageTitle title="Bookings" sub="And attendance" />
         <img src="/welcome/empty-session.jpg" alt="" style={{ width: '100%', height: 150, objectFit: 'cover', objectPosition: 'center 30%', borderRadius: 16, display: 'block', marginBottom: 12 }} />
         <BookingsView bookings={bookings || []} subs={subs || []} orders={orders || []} attendance={attendance || []} scheduled={scheduled || []} onPay={() => setSection(orders && orders.some((o: any) => o.status === 'pending') && locked ? 'packs' : 'book')} />
