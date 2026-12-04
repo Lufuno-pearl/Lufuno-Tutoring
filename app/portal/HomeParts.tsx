@@ -1,5 +1,5 @@
-import FlatIcon from '../FlatIcon'
 'use client'
+import FlatIcon from '../FlatIcon'
 import { heroScene, friendsPair } from './scenes'
 import { useState, useEffect } from 'react'
 import { Check, Flame, MessageCircle, Gift, TrendingUp, Target, CalendarDays, ChevronRight } from 'lucide-react'
