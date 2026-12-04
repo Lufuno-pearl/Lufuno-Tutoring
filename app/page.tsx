@@ -45,10 +45,11 @@ export default async function Home() {
 
       <Link href="/login?tier=university" style={{ textDecoration: 'none', color: 'inherit' }}>
         <div className="panel" style={card}>
-          <div style={{ padding: '18px', display: 'flex', alignItems: 'center', gap: 12, background: 'linear-gradient(135deg, #1D4ED8, #0B1F4D)', color: '#fff' }}>
-            <GraduationCap size={34} color="#F2C94C" strokeWidth={1.6} />
-            <div style={{ flex: 1 }}><h3 style={{ margin: 0, color: '#fff' }}>University Student</h3><div style={{ fontSize: 13.5, opacity: 0.9 }}>Basic Analysis, Calculus, Modelling, Stats &amp; more</div></div>
-            <span style={{ fontSize: '1.5rem' }}>›</span>
+          <img src="/welcome/university.jpg" alt="" style={{ width: '100%', height: 170, objectFit: 'cover', objectPosition: 'center 35%', display: 'block' }} />
+          <div style={{ padding: '14px 18px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
+            <GraduationCap size={34} color="#C99A2E" strokeWidth={1.6} />
+            <div style={{ flex: 1 }}><h3 style={{ margin: 0 }}>University Student</h3><div className="meta">Basic Analysis, Calculus, Modelling, Stats &amp; more</div></div>
+            <span style={{ fontSize: '1.5rem', color: '#1D4ED8' }}>›</span>
           </div>
         </div>
       </Link>
