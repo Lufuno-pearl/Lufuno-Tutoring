@@ -1,5 +1,5 @@
-const STATIC = 'aa-static-v3'
-const PAGES = 'aa-pages-v3'
+const STATIC = 'aa-static-v4'
+const PAGES = 'aa-pages-v4'
 
 self.addEventListener('install', () => self.skipWaiting())
 
