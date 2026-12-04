@@ -17,9 +17,9 @@ function pair(sex: string | null | undefined) {
 }
 
 export function heroScene(_sex?: string | null) {
-  return `<img src="/welcome/highschool.jpg" alt="" style="width:100%;height:100%;min-height:90px;object-fit:cover;object-position:center 25%;border-radius:14px;display:block" />`
+  return `<div style="width:100%;height:100%;min-height:90px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1D4ED8,#0B1F4D)"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div>`
 }
 
 export function friendsPair(_sex?: string | null) {
-  return `<img src="/welcome/highschool.jpg" alt="" style="width:100%;height:100%;min-height:90px;object-fit:cover;object-position:center 25%;border-radius:14px;display:block" />`
+  return `<div style="width:100%;height:100%;min-height:90px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1D4ED8,#0B1F4D)"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14.2c2.4 0 4 1.7 4 4.3"/></svg></div>`
 }
