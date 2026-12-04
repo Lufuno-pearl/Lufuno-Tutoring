@@ -808,3 +808,16 @@ html[data-theme="graphite"]{--mute:#4B5366;--muted:#4B5366}
 .wl-agree{color:#44546F}.wl-agree a,.wl-switch span{color:#1D4ED8}.wl-forgot,.wl-switch{color:#44546F}
 .wl-seg{background:#E3EBFB}.wl-seg span{color:#44546F}.wl-seg span.on{color:#1D4ED8;box-shadow:0 2px 6px rgba(29,78,216,.2)}
 .wl-eye{color:#6B7A99}
+
+/* ===== Dark mode in Aid & Ace blue: readable text, no big black spaces ===== */
+html[data-mode="dark"][data-theme]{
+  --paper:#0D1B3A;--bg:#0D1B3A;--ink:#EAF0FF;--line:#2A3F6B;--card:#14284F;--mute:#A9B8D8;--muted:#A9B8D8;--tint:#14284F;--pale:#1B3563;--unread:#1B3159;color-scheme:dark;
+}
+html[data-mode="dark"][data-theme],html[data-mode="dark"][data-theme] body{
+  background:linear-gradient(180deg,#0D1B3A 0%,#10285A 55%,#143272 100%) fixed !important;color:var(--ink) !important;
+}
+html[data-mode="dark"] h1,html[data-mode="dark"] h2,html[data-mode="dark"] h3,html[data-mode="dark"] h4{color:var(--ink)}
+html[data-mode="dark"] .meta{color:#B9C7E6}
+html[data-mode="dark"] .panel{background:var(--card);color:var(--ink);border-color:var(--line)}
+html[data-mode="dark"] [style*="background: #fff"],html[data-mode="dark"] [style*="background:#fff"],html[data-mode="dark"] [style*="background: white"],html[data-mode="dark"] [style*="background:white"],html[data-mode="dark"] [style*="background: rgb(255, 255, 255)"]{background:var(--card) !important;color:var(--ink) !important}
+html[data-mode="dark"] input,html[data-mode="dark"] select,html[data-mode="dark"] textarea{background:#10244B;color:var(--ink);border-color:var(--line)}
