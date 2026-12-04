@@ -31,7 +31,7 @@ import { FuniArt } from '../avatarArt'
 import { ChevronRight, ChevronLeft, LayoutGrid, Paperclip } from 'lucide-react'
 import TestPrep from './TestPrep'
 import QuestionOfDay from './QuestionOfDay'
-import { tileGradient } from '../tilePalette'
+import { tileGradient, tilePhoto } from '../tilePalette'
 import { StreakCard, CountdownCard, PlanCard, GetStarted, WhatYouGet, PriceStrip, ReferBanner, HelpButton, Hero, QuoteCloud, StatTrio, ReminderBar, XpCard, xpFor, ThisWeek, greeting } from './HomeParts'
 import { daysUntil, whenLabel } from '../TestList'
 import { getAreas, getAreaList } from './actions'
@@ -718,12 +718,20 @@ function PortalInner({ section, setSection, tab, setTab, name, tier, uniSubjects
     const tile = (label: string, icon: any, gradient: string, onClick: () => void, sec?: Section) => {
       const isLocked = !!locked && !!sec && !OPEN_SECTIONS.includes(sec)
       const Flat = typeof icon === 'string' ? FLAT[icon] : null
+      const photo = tilePhoto(label)
       return (
         <div className="tile" style={{ cursor: 'pointer', opacity: isLocked ? 0.55 : 1 }} onClick={onClick}>
+          {photo ? (
+            <div className="tile-photo" style={{ filter: isLocked ? 'grayscale(1)' : undefined }}>
+              <img src={photo} alt="" />
+              {isLocked && <span style={{ position: 'absolute', top: 8, right: 10, color: '#fff' }}><Lock size={18} /></span>}
+            </div>
+          ) : (
           <div className="tile-art" style={{ background: isLocked ? 'linear-gradient(135deg, #9AA3B5, #6B7588)' : tileGradient(label), position: 'relative' }}>
             {Flat ? <Flat size={40} strokeWidth={2} /> : typeof icon === 'string' ? <FlatIcon e={icon} size={40} /> : icon}
             {isLocked && <span style={{ position: 'absolute', top: 8, right: 10 }}><Lock size={18} /></span>}
           </div>
+          )}
           <div className="tile-body"><div className="name">{label}</div>{isLocked && <div className="meta" style={{ margin: 0, fontSize: '0.75rem' }}>Opens {FEATURES_OPEN_LABEL}</div>}</div>
         </div>
       )

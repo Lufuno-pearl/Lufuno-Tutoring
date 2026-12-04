@@ -10,3 +10,17 @@ export function tileGradient(label: string) {
   for (const ch of label) h = (h * 31 + ch.charCodeAt(0)) >>> 0
   return SETS[h % SETS.length]
 }
+
+// Real photo for each learner Hub tile (matched by name, ignoring case and small wording differences).
+const PHOTOS: [RegExp, string][] = [
+  [/^request tutoring/, 'classroom'], [/^my bookings/, 'boy-calendar'], [/^my marks/, 'progress-girl'],
+  [/^test (&|and) exam/, 'boy-highlight'], [/^files/, 'pair-papers'], [/^study packs/, 'binder-girl'],
+  [/^video lessons/, 'video-lesson'], [/^question of the day/, 'boy-highlight2'], [/^homework help/, 'whiteboard-boy'],
+  [/^my school/, 'school-gate'], [/^prizes/, 'certificate'], [/^parent link/, 'girl-desk'],
+  [/^badges/, 'medal-girl'], [/^refer/, 'highfive-boys'],
+]
+export function tilePhoto(label: string): string | null {
+  const l = label.trim().toLowerCase()
+  for (const [re, p] of PHOTOS) if (re.test(l)) return `/photos/${p}.jpg`
+  return null
+}
